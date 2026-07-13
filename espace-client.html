@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Client — Sourcing Pro</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
+    <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  </div>
+  <div class="wrap">
+    <div class="nav-links" id="navlinks">
+      <a href="index.html">Accueil</a>
+      <a href="devis.html">Demander un devis</a>
+      <a href="commande.html">Passer commande</a>
+      <a href="suivi.html">Suivre un colis</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="avis.html">Avis clients</a>
+      <a href="contact.html">Contact</a>
+      <a href="espace-client.html" class="active">Espace Client</a>
+      <a href="admin.html">Administration</a>
+    </div>
+  </div>
+</nav>
+
+<div class="demo-banner">
+  <span>🧪 Démo — modèle de plateforme proposé par <strong>Onyx Solutions</strong></span>
+  <a href="https://wa.me/24160092297" target="_blank" rel="noopener">Discuter sur WhatsApp →</a>
+</div>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="eyebrow">Espace personnel</div>
+      <h1>Votre <em>espace client</em></h1>
+      <p>Retrouvez vos commandes, devis et documents en un seul endroit.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card" id="loginCard" style="text-align:center; padding:32px 20px;">
+        <div class="lock-icon" style="margin:0 auto 18px;">📦</div>
+        <h2 style="font-size:19px; margin-bottom:8px;">Connexion rapide</h2>
+        <p style="color:var(--grey); font-size:13.5px; margin-bottom:20px;">Entrez votre numéro WhatsApp pour retrouver vos commandes.</p>
+        <div class="form-group" style="text-align:left;">
+          <label>Numéro WhatsApp</label>
+          <input type="tel" id="ec-whatsapp" placeholder="+241 06 00 00 00">
+        </div>
+        <button class="btn btn-gold" id="ec-btn" style="margin-top:6px;" onclick="lookupClient()"><span>Voir mes commandes</span><span class="btn-arrow">→</span></button>
+        <div class="form-note" id="ec-message" style="text-align:left; margin-top:18px; display:none;"></div>
+      </div>
+
+      <div id="ec-results" style="display:none; margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="font-size:18px;">Votre historique</h2>
+          <button class="btn-ghost btn" style="width:auto; padding:8px 14px; font-size:12.5px;" onclick="resetLogin()">Changer de numéro</button>
+        </div>
+        <div id="ec-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
+    <div class="foot-links">
+      <a href="devis.html">Devis</a>
+      <a href="commande.html">Commande</a>
+      <a href="suivi.html">Suivi</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="tagline">« Offrir une expérience d'achat en Chine plus simple, plus rapide, plus transparente et plus professionnelle. »</p>
+  </div>
+</footer>
+
+<script>
+
+
+function showEcMessage(text, isError){
+  const box = document.getElementById('ec-message');
+  box.textContent = text;
+  box.style.display = 'flex';
+  box.style.borderColor = isError ? '#8a3a3a' : 'var(--line)';
+  box.style.color = isError ? '#e0a0a0' : 'var(--grey)';
+}
+
+function resetLogin(){
+  document.getElementById('ec-results').style.display = 'none';
+  document.getElementById('loginCard').style.display = 'block';
+  document.getElementById('ec-whatsapp').value = '';
+  document.getElementById('ec-message').style.display = 'none';
+}
+
+function normKey(s){
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function getField(item, candidate){
+  const target = normKey(candidate);
+  const keys = Object.keys(item);
+  const found = keys.find(k => normKey(k) === target);
+  return found ? item[found] : undefined;
+}
+
+function renderCard(item){
+  const numeroCommande = getField(item, 'Numéro Commande');
+  const isOrder = !!numeroCommande;
+  const title = isOrder ? numeroCommande : 'Devis';
+  const produit = isOrder ? getField(item, 'Produit') : getField(item, 'Lien du produit');
+  const statut = getField(item, 'Statut') || '—';
+  const rawDate = getField(item, 'Date');
+  const date = rawDate ? new Date(rawDate).toLocaleDateString('fr-FR') : '—';
+
+  return '<div class="card">' +
+    '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+      '<span class="mono" style="color:var(--gold-bright); font-size:13px; font-weight:600;">' + title + '</span>' +
+      '<span style="font-size:11px; color:var(--grey);">' + date + '</span>' +
+    '</div>' +
+    '<p style="font-size:13.5px; color:var(--grey-light); margin-bottom:8px;">' + (produit || 'Produit non précisé') + '</p>' +
+    '<span style="display:inline-block; font-size:12px; padding:4px 10px; border-radius:100px; background:rgba(212,160,23,0.12); color:var(--gold-bright);">' + statut + '</span>' +
+  '</div>';
+}
+
+async function lookupClient(){
+  const whatsapp = document.getElementById('ec-whatsapp').value.trim();
+  const btn = document.getElementById('ec-btn');
+
+  if(!whatsapp){
+    showEcMessage('Entrez votre numéro WhatsApp.', true);
+    return;
+  }
+
+  btn.querySelector('span').textContent = 'Recherche...';
+  btn.style.opacity = '0.7';
+
+  // Démo : données fictives (en production, ceci interroge Google Sheets via n8n, comme sur le site livré aux clients)
+  const demoItems = [
+    { 'Numéro Commande': 'DEMO-2026-118204', 'Produit': 'Chaussures de sport (x40)', 'Statut': 'En transit', 'Date': '2026-07-05' },
+    { 'Numéro Commande': 'DEMO-2026-093312', 'Produit': 'Coques téléphone (x200)', 'Statut': 'Livré', 'Date': '2026-06-18' },
+    { 'Lien du produit': 'https://alibaba.com/exemple', 'Statut': 'Nouveau', 'Date': '2026-07-10' }
+  ];
+
+  setTimeout(function(){
+    document.getElementById('ec-list').innerHTML = demoItems.map(renderCard).join('');
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('ec-results').style.display = 'block';
+    btn.querySelector('span').textContent = 'Voir mes commandes';
+    btn.style.opacity = '1';
+  }, 600);
+}
+</script>
+
+<script src="script.js" defer></script>
+</body>
+</html>

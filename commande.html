@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passer commande — Sourcing Pro</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
+    <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  </div>
+  <div class="wrap">
+    <div class="nav-links" id="navlinks">
+      <a href="index.html">Accueil</a>
+      <a href="devis.html">Demander un devis</a>
+      <a href="commande.html" class="active">Passer commande</a>
+      <a href="suivi.html">Suivre un colis</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="avis.html">Avis clients</a>
+      <a href="contact.html">Contact</a>
+      <a href="espace-client.html">Espace Client</a>
+      <a href="admin.html">Administration</a>
+    </div>
+  </div>
+</nav>
+
+<div class="demo-banner">
+  <span>🧪 Démo — modèle de plateforme proposé par <strong>Onyx Solutions</strong></span>
+  <a href="https://wa.me/24160092297" target="_blank" rel="noopener">Discuter sur WhatsApp →</a>
+</div>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="eyebrow">Commande directe</div>
+      <h1>Passez votre <em>commande</em></h1>
+      <p>Un numéro de commande unique vous est attribué automatiquement, à utiliser pour le suivi.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <form id="cmdForm" onsubmit="return handleCmd(event)">
+        <div id="cmdFormFields">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" id="c-nom" required placeholder="Ex : Jean Dupont">
+          </div>
+          <div class="form-group">
+            <label>Numéro WhatsApp</label>
+            <input type="tel" id="c-whatsapp" required placeholder="+241 06 00 00 00">
+          </div>
+          <div class="form-group">
+            <label>Adresse de livraison</label>
+            <input type="text" id="c-adresse" required placeholder="Ville, quartier, repère">
+          </div>
+          <div class="form-group">
+            <label>Produit ou lien</label>
+            <input type="text" id="c-produit" required placeholder="Nom du produit ou lien Alibaba/1688/Taobao">
+          </div>
+          <div class="form-group">
+            <label>Quantité</label>
+            <input type="number" id="c-quantite" required placeholder="Ex : 20">
+          </div>
+          <div class="form-group">
+            <label>Mode de transport</label>
+            <div class="radio-row">
+              <div class="radio-opt selected" onclick="selectTransport(this)" data-mode="aerien">✈️ Aérien</div>
+              <div class="radio-opt" onclick="selectTransport(this)" data-mode="maritime">🚢 Maritime</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold" id="c-submit-btn"><span>Confirmer la commande</span><span class="btn-arrow">→</span></button>
+          <div class="form-note" id="c-error" style="display:none; border-color:#8a3a3a; color:#e0a0a0;"></div>
+          <div class="form-note">⚡ Vous recevez immédiatement votre numéro de commande par WhatsApp et e-mail.</div>
+        </div>
+
+        <div class="confirm-box" id="cmdConfirm">
+          <div class="stamp">✓</div>
+          <h2 style="font-size:19px; margin-bottom:8px;">Commande confirmée</h2>
+          <p style="color:var(--grey-light); font-size:14px;">Utilisez ce numéro pour suivre votre colis à tout moment.</p>
+          <div class="order-id" id="c-order-id">ICS-2026-000000</div>
+          <div style="margin-top:20px;">
+            <a href="suivi.html" class="btn btn-ghost"><span>Suivre ma commande</span><span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
+    <div class="foot-links">
+      <a href="devis.html">Devis</a>
+      <a href="commande.html">Commande</a>
+      <a href="suivi.html">Suivi</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="tagline">« Offrir une expérience d'achat en Chine plus simple, plus rapide, plus transparente et plus professionnelle. »</p>
+  </div>
+</footer>
+
+<script>
+function selectTransport(el){
+  document.querySelectorAll('.radio-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function handleCmd(e){
+  e.preventDefault();
+  const btn = document.getElementById('c-submit-btn');
+  btn.querySelector('span').textContent = 'Envoi en cours...';
+  btn.style.opacity = '0.7';
+
+  // Démo : génère un faux numéro localement (en production, n8n génère et enregistre le vrai numéro)
+  const numero = "DEMO-2026-" + Math.floor(100000 + Math.random() * 900000);
+
+  setTimeout(function(){
+    document.getElementById('c-order-id').textContent = numero;
+    document.getElementById('cmdFormFields').style.display='none';
+    document.getElementById('cmdConfirm').classList.add('show');
+  }, 700);
+
+  return false;
+}
+</script>
+
+<script src="script.js" defer></script>
+</body>
+</html>
