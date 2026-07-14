@@ -8,258 +8,137 @@
 </head>
 <body>
 
-<nav>
-  <div class="wrap nav-row">
-    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
-    <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+<div class="topbar">
+  <div class="wrap topbar-row">
+    <div class="brand"><div class="brand-badge">SP</div><div class="brand-name">Sourcing Pro</div></div>
+    <a href="https://wa.me/24160092297" target="_blank" rel="noopener" class="demo-pill">🧪 Démo Onyx Solutions</a>
   </div>
-  <div class="wrap">
-    <div class="nav-links" id="navlinks">
-      <a href="index.html">Accueil</a>
-      <a href="devis.html">Demander un devis</a>
-      <a href="commande.html">Passer commande</a>
-      <a href="suivi.html">Suivre un colis</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="avis.html">Avis clients</a>
-      <a href="contact.html">Contact</a>
-      <a href="espace-client.html">Espace Client</a>
-      <a href="admin.html" class="active">Administration</a>
-    </div>
-  </div>
-</nav>
-
-<div class="demo-banner">
-  <span>🧪 Démo — modèle de plateforme proposé par <strong>Onyx Solutions</strong></span>
-  <a href="https://wa.me/24160092297" target="_blank" rel="noopener">Discuter sur WhatsApp →</a>
 </div>
 
 <main>
   <section class="pagehead">
     <div class="wrap">
       <div class="eyebrow">Accès restreint</div>
-      <h1>Espace <em>Administration</em></h1>
-      <p>Réservé à l'équipe Sourcing Pro pour piloter commandes, devis, clients et paiements.</p>
+      <h1>Back-office<br>Admin</h1>
+      <p>Démo — mot de passe : <span class="mono" style="color:var(--accent); font-weight:700;">demo2026</span></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
 
-      <!-- LOGIN -->
-      <div class="card" id="admin-login" style="text-align:center; padding:32px 20px;">
-        <div class="lock-icon" style="margin:0 auto 18px;">🔒</div>
-        <h2 style="font-size:19px; margin-bottom:8px;">Connexion sécurisée</h2>
-        <p style="color:var(--grey); font-size:13.5px; margin-bottom:20px;">Démo — mot de passe : <span class="mono" style="color:var(--gold-bright);">demo2026</span></p>
-        <div class="form-group" style="text-align:left;">
+      <div class="card" id="admin-login">
+        <div class="lock-icon">🔒</div>
+        <div class="form-group">
           <label>Mot de passe</label>
           <input type="password" id="admin-pw" placeholder="••••••••">
         </div>
-        <button class="btn btn-gold" style="margin-top:6px;" onclick="checkPassword()"><span>Se connecter</span><span class="btn-arrow">→</span></button>
-        <div class="form-note" id="admin-login-error" style="display:none; text-align:left; margin-top:18px; border-color:#8a3a3a; color:#e0a0a0;"></div>
+        <button class="btn btn-primary" onclick="checkPassword()"><span>Se connecter</span></button>
+        <div class="form-note" id="admin-login-error" style="display:none;"></div>
       </div>
 
-      <!-- PANEL (hidden until login) -->
       <div id="admin-panel" style="display:none;">
-        <div class="form-group" style="margin-bottom:16px;">
-          <label>Rechercher</label>
-          <input type="text" id="admin-search" placeholder="Numéro, nom, produit, statut..." oninput="renderOrders()">
+        <div class="tabs-row" id="admin-tabs">
+          <button class="active" data-filter="all" onclick="setFilter('all', this)">Toutes</button>
+          <button data-filter="Commande confirmée" onclick="setFilter('Commande confirmée', this)">Nouvelles</button>
+          <button data-filter="En transit" onclick="setFilter('En transit', this)">En cours</button>
+          <button data-filter="Livré" onclick="setFilter('Livré', this)">Livrées</button>
         </div>
-
-        <div class="form-note" id="admin-message" style="display:none;"></div>
-
-        <div id="admin-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div id="admin-list"></div>
       </div>
 
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
-    <div class="foot-links">
-      <a href="devis.html">Devis</a>
-      <a href="commande.html">Commande</a>
-      <a href="suivi.html">Suivi</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p class="tagline">« Offrir une expérience d'achat en Chine plus simple, plus rapide, plus transparente et plus professionnelle. »</p>
-  </div>
-</footer>
+<div class="tabbar">
+  <a href="index.html" class="tab-item" data-page="index.html"><span class="tab-ic">🏠</span>Accueil</a>
+  <a href="devis.html" class="tab-item" data-page="devis.html"><span class="tab-ic">📝</span>Devis</a>
+  <a href="suivi.html" class="tab-item" data-page="suivi.html"><span class="tab-ic">🔍</span>Suivi</a>
+  <a href="espace-client.html" class="tab-item" data-page="espace-client.html"><span class="tab-ic">👤</span>Espace</a>
+  <a href="plus.html" class="tab-item" data-page="plus.html"><span class="tab-ic">⚙️</span>Plus</a>
+</div>
 
 <script>
-// ⚠️ Mot de passe admin — change-le ici quand tu veux, c'est visible dans le code source de la page
 const ADMIN_PASSWORD = "demo2026";
-
-
-const STEPS = [
-  "Commande confirmée",
-  "Paiement reçu",
-  "Produit acheté",
-  "Contrôle qualité",
-  "En transit",
-  "Dédouanement",
-  "Livré"
-];
-
-const TRANSPORT_ICONS = { aerien: "✈️ Aérien", maritime: "🚢 Maritime" };
+const STEPS = ["Commande confirmée","Paiement reçu","Produit acheté","Contrôle qualité","En transit","Dédouanement","Livré"];
 
 let allOrders = [
-  { 'Numéro commande': 'DEMO-2026-118204', 'Nom': 'Awa Koné', 'WhatsApp': '22507000000', 'Produit': 'Chaussures de sport (x40)', 'Transport': 'aerien', 'Statut': 'En transit' },
-  { 'Numéro commande': 'DEMO-2026-093312', 'Nom': 'Serge Mbeki', 'WhatsApp': '24106000000', 'Produit': 'Coques téléphone (x200)', 'Transport': 'maritime', 'Statut': 'Livré' },
-  { 'Numéro commande': 'DEMO-2026-071455', 'Nom': 'Fatou N.', 'WhatsApp': '22370000000', 'Produit': 'Sacs à main (x15)', 'Transport': 'aerien', 'Statut': 'Commande confirmée' }
+  { numero:'DEMO-2026-118204', nom:'Awa Koné', produit:'Chaussures de sport (x40)', statut:'En transit' },
+  { numero:'DEMO-2026-093312', nom:'Serge Mbeki', produit:'Coques téléphone (x200)', statut:'Livré' },
+  { numero:'DEMO-2026-071455', nom:'Fatou N.', produit:'Sacs à main (x15)', statut:'Commande confirmée' }
 ];
+let currentFilter = 'all';
 let expandedNumero = null;
-
-function normKey(s){
-  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-}
-
-function getField(item, candidate){
-  const target = normKey(candidate);
-  const keys = Object.keys(item);
-  const found = keys.find(k => normKey(k) === target);
-  return found ? item[found] : undefined;
-}
-
-function toWaLink(numero){
-  const digits = String(numero || '').replace(/[^0-9]/g, '');
-  return digits ? 'https://wa.me/' + digits : null;
-}
 
 function checkPassword(){
   const pw = document.getElementById('admin-pw').value;
-  const errorBox = document.getElementById('admin-login-error');
   if(pw === ADMIN_PASSWORD){
     document.getElementById('admin-login').style.display = 'none';
     document.getElementById('admin-panel').style.display = 'block';
     renderOrders();
   } else {
-    errorBox.textContent = 'Mot de passe incorrect.';
-    errorBox.style.display = 'flex';
+    const box = document.getElementById('admin-login-error');
+    box.textContent = 'Mot de passe incorrect.';
+    box.style.display = 'flex';
   }
 }
 
-function showAdminMessage(text, isError){
-  const box = document.getElementById('admin-message');
-  box.textContent = text;
-  box.style.display = 'flex';
-  box.style.borderColor = isError ? '#8a3a3a' : 'var(--line)';
-  box.style.color = isError ? '#e0a0a0' : 'var(--grey)';
+function setFilter(filter, btnEl){
+  currentFilter = filter;
+  document.querySelectorAll('#admin-tabs button').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+  renderOrders();
 }
 
-
 function renderOrders(){
-  const query = normKey(document.getElementById('admin-search').value || '');
   const list = document.getElementById('admin-list');
   list.innerHTML = '';
+  const filtered = currentFilter === 'all' ? allOrders : allOrders.filter(o => o.statut === currentFilter);
 
-  const filtered = allOrders.filter(function(item){
-    if(!query) return true;
-    const haystack = normKey([
-      getField(item, 'Numéro commande'),
-      getField(item, 'Nom'),
-      getField(item, 'Produit'),
-      getField(item, 'Statut'),
-      getField(item, 'WhatsApp')
-    ].filter(Boolean).join(' '));
-    return haystack.includes(query);
-  });
-
-  if(filtered.length === 0 && allOrders.length > 0){
-    list.innerHTML = '<div class="form-note">Aucun résultat pour cette recherche.</div>';
+  if(filtered.length === 0){
+    list.innerHTML = '<div class="form-note">Aucune commande dans cette catégorie.</div>';
     return;
   }
 
   filtered.forEach(function(item){
-    const numero = getField(item, 'Numéro commande') || '—';
-    const nom = getField(item, 'Nom') || '—';
-    const produit = getField(item, 'Produit') || '—';
-    const statut = getField(item, 'Statut') || '—';
-    const transport = getField(item, 'Transport');
-    const isExpanded = expandedNumero === numero;
+    const isExpanded = expandedNumero === item.numero;
+    const row = document.createElement('div');
+    row.className = 'order-row';
 
-    const card = document.createElement('div');
-    card.className = 'card';
-
-    const header = document.createElement('div');
-    header.style.cssText = 'display:flex; justify-content:space-between; align-items:center; cursor:pointer;';
-    header.innerHTML =
-      '<div>' +
-        '<div class="mono" style="color:var(--gold-bright); font-size:13px; font-weight:600; margin-bottom:4px;">' + numero + '</div>' +
-        '<div style="font-size:13.5px; color:var(--grey-light);">' + nom + ' — ' + produit + '</div>' +
-      '</div>' +
-      '<span style="font-size:11px; padding:4px 10px; border-radius:100px; background:rgba(212,160,23,0.12); color:var(--gold-bright); white-space:nowrap; margin-left:10px;">' + statut + '</span>';
-    header.onclick = function(){
-      expandedNumero = isExpanded ? null : numero;
+    const head = document.createElement('div');
+    head.className = 'order-row-head';
+    head.innerHTML =
+      '<div><div class="num">' + item.numero + '</div><div class="sub">' + item.nom + ' — ' + item.produit + '</div></div>' +
+      '<span class="badge">' + item.statut + '</span>';
+    head.onclick = function(){
+      expandedNumero = isExpanded ? null : item.numero;
       renderOrders();
     };
-    card.appendChild(header);
+    row.appendChild(head);
 
     if(isExpanded){
-      const body = document.createElement('div');
-      body.style.cssText = 'margin-top:16px; padding-top:16px; border-top:1px solid var(--line);';
-
-      const whatsapp = getField(item, 'WhatsApp');
-      const waLink = toWaLink(whatsapp);
-      if(waLink){
-        const waRow = document.createElement('a');
-        waRow.href = waLink;
-        waRow.target = '_blank';
-        waRow.rel = 'noopener';
-        waRow.style.cssText = 'display:flex; align-items:center; gap:8px; font-size:13px; color:var(--gold-bright); margin-bottom:12px; text-decoration:none;';
-        waRow.innerHTML = '💬 ' + whatsapp + ' <span style="color:var(--grey); font-size:11.5px;">(ouvrir WhatsApp)</span>';
-        body.appendChild(waRow);
-      }
-
-      if(transport){
-        const meta = document.createElement('p');
-        meta.style.cssText = 'font-size:12.5px; color:var(--grey); margin-bottom:12px;';
-        meta.textContent = TRANSPORT_ICONS[transport] || transport;
-        body.appendChild(meta);
-      }
-
-      const label = document.createElement('p');
-      label.style.cssText = 'font-size:12.5px; color:var(--grey-light); margin-bottom:10px;';
-      label.textContent = 'Cliquez sur l\'étape atteinte :';
-      body.appendChild(label);
-
-      const btnWrap = document.createElement('div');
-      btnWrap.style.cssText = 'display:flex; flex-direction:column; gap:8px;';
+      const detail = document.createElement('div');
+      detail.className = 'order-detail';
       STEPS.forEach(function(step){
         const btn = document.createElement('button');
-        const isCurrent = step === statut;
-        btn.className = 'btn ' + (isCurrent ? 'btn-gold' : 'btn-ghost');
-        btn.innerHTML = '<span>' + (isCurrent ? '● ' : '') + step + '</span>';
-        if(isCurrent){
-          btn.disabled = true;
-          btn.style.opacity = '0.7';
-        } else {
+        const isCurrent = step === item.statut;
+        btn.className = 'status-btn' + (isCurrent ? ' is-current' : '');
+        btn.textContent = (isCurrent ? '● ' : '') + step;
+        if(!isCurrent){
           btn.onclick = function(e){
             e.stopPropagation();
-            updateStatus(numero, step);
+            item.statut = step;
+            renderOrders();
           };
         }
-        btnWrap.appendChild(btn);
+        detail.appendChild(btn);
       });
-      body.appendChild(btnWrap);
-      card.appendChild(body);
+      row.appendChild(detail);
     }
 
-    list.appendChild(card);
+    list.appendChild(row);
   });
-}
-
-function updateStatus(numero, nouveauStatut){
-  // Démo : mise à jour locale uniquement (en production, ceci appelle un vrai webhook n8n qui met à jour Google Sheets)
-  allOrders.forEach(function(item){
-    if(getField(item, 'Numéro commande') === numero){
-      const key = Object.keys(item).find(k => normKey(k) === normKey('Statut'));
-      if(key) item[key] = nouveauStatut;
-    }
-  });
-  renderOrders();
 }
 </script>
 

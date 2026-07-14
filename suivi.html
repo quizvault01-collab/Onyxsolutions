@@ -8,159 +8,92 @@
 </head>
 <body>
 
-<nav>
-  <div class="wrap nav-row">
-    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
-    <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+<div class="topbar">
+  <div class="wrap topbar-row">
+    <div class="brand"><div class="brand-badge">SP</div><div class="brand-name">Sourcing Pro</div></div>
+    <a href="https://wa.me/24160092297" target="_blank" rel="noopener" class="demo-pill">🧪 Démo Onyx Solutions</a>
   </div>
-  <div class="wrap">
-    <div class="nav-links" id="navlinks">
-      <a href="index.html">Accueil</a>
-      <a href="devis.html">Demander un devis</a>
-      <a href="commande.html">Passer commande</a>
-      <a href="suivi.html" class="active">Suivre un colis</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="avis.html">Avis clients</a>
-      <a href="contact.html">Contact</a>
-      <a href="espace-client.html">Espace Client</a>
-      <a href="admin.html">Administration</a>
-    </div>
-  </div>
-</nav>
-
-<div class="demo-banner">
-  <span>🧪 Démo — modèle de plateforme proposé par <strong>Onyx Solutions</strong></span>
-  <a href="https://wa.me/24160092297" target="_blank" rel="noopener">Discuter sur WhatsApp →</a>
 </div>
 
 <main>
   <section class="pagehead">
     <div class="wrap">
-      <div class="eyebrow">Manifeste de suivi</div>
-      <h1>Où en est <em>votre colis</em> ?</h1>
-      <p>Entrez votre numéro de commande pour voir la progression en temps réel.</p>
+      <div class="eyebrow">Suivi en direct</div>
+      <h1>Où en est<br>votre colis ?</h1>
+      <p>Entrez votre numéro de commande pour voir la progression.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="card tracker-card">
+      <div class="card">
         <div class="tracker-input-row">
-          <input class="tracker-input mono" id="trackInput" placeholder="ICS-2026-000145">
-          <button class="tracker-btn" id="trackBtn" onclick="track()">Suivre</button>
+          <input class="tracker-input mono" id="trackInput" placeholder="DEMO-2026-000145">
+          <button class="tracker-btn" onclick="track()" id="trackBtn">Suivre</button>
         </div>
         <div id="trackMessage" class="form-note" style="display:none;"></div>
         <div id="trackResult" style="display:none;">
-          <div class="tracker-meta">
-            <span>Client : <strong id="track-nom">—</strong></span>
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft); margin-bottom:10px;">
+            <span>Client : <strong id="track-nom" style="color:var(--ink);">—</strong></span>
             <span id="track-transport">—</span>
           </div>
-          <div class="stamp-line" id="stamp-line">
-            <div class="stamp-track"></div>
-            <div class="stamp-fill" id="stamp-fill" style="height:0%;"></div>
-          </div>
+          <div class="hstepper" id="hstepper"></div>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
-    <div class="foot-links">
-      <a href="devis.html">Devis</a>
-      <a href="commande.html">Commande</a>
-      <a href="suivi.html">Suivi</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p class="tagline">« Offrir une expérience d'achat en Chine plus simple, plus rapide, plus transparente et plus professionnelle. »</p>
-  </div>
-</footer>
+<div class="tabbar">
+  <a href="index.html" class="tab-item" data-page="index.html"><span class="tab-ic">🏠</span>Accueil</a>
+  <a href="devis.html" class="tab-item" data-page="devis.html"><span class="tab-ic">📝</span>Devis</a>
+  <a href="suivi.html" class="tab-item" data-page="suivi.html"><span class="tab-ic">🔍</span>Suivi</a>
+  <a href="espace-client.html" class="tab-item" data-page="espace-client.html"><span class="tab-ic">👤</span>Espace</a>
+  <a href="plus.html" class="tab-item" data-page="plus.html"><span class="tab-ic">⚙️</span>Plus</a>
+</div>
 
 <script>
-// Les 7 étapes, dans l'ordre exact utilisé dans la colonne "Statut" du Google Sheets
-const STEPS = [
-  "Commande confirmée",
-  "Paiement reçu",
-  "Produit acheté",
-  "Contrôle qualité",
-  "En transit",
-  "Dédouanement",
-  "Livré"
-];
-
+const STEPS = ["Commande confirmée","Paiement reçu","Produit acheté","Contrôle qualité","En transit","Dédouanement","Livré"];
 const TRANSPORT_ICONS = { aerien: "✈️ Aérien", maritime: "🚢 Maritime" };
 
 function showMessage(text, isError){
   const box = document.getElementById('trackMessage');
   box.textContent = text;
   box.style.display = 'flex';
-  box.style.borderColor = isError ? '#8a3a3a' : 'var(--line)';
-  box.style.color = isError ? '#e0a0a0' : 'var(--grey)';
+  box.style.color = isError ? '#b91c1c' : 'var(--ink-soft)';
   document.getElementById('trackResult').style.display = 'none';
 }
 
-function renderTracker(nom, statut, transport){
-  document.getElementById('trackMessage').style.display = 'none';
-  document.getElementById('trackResult').style.display = 'block';
-  document.getElementById('track-nom').textContent = nom || '—';
-  document.getElementById('track-transport').textContent = TRANSPORT_ICONS[transport] || transport || '—';
-
-  const idx = STEPS.indexOf(statut);
-  const activeIdx = idx === -1 ? 0 : idx;
-
-  const line = document.getElementById('stamp-line');
-  // remove previously rendered steps (keep .stamp-track and .stamp-fill)
-  line.querySelectorAll('.stamp-step').forEach(el => el.remove());
-
+function renderStepper(activeIdx){
+  const el = document.getElementById('hstepper');
+  el.innerHTML = '';
   STEPS.forEach(function(label, i){
-    const div = document.createElement('div');
-    let cls = 'stamp-step';
-    let dot = '·';
+    const step = document.createElement('div');
+    let cls = 'hstep';
+    let dot = i + 1;
     if(i < activeIdx){ cls += ' done'; dot = '✓'; }
-    else if(i === activeIdx){ cls += ' current'; dot = '●'; }
-    div.className = cls;
-    div.innerHTML = '<div class="stamp-dot">' + dot + '</div><div class="stamp-label">' + label + '</div>';
-    line.appendChild(div);
+    else if(i === activeIdx){ cls += ' current'; }
+    step.className = cls;
+    step.innerHTML = '<div class="hstep-dot">' + dot + '</div><div class="hstep-label">' + label + '</div>';
+    el.appendChild(step);
   });
-
-  const fillPct = STEPS.length > 1 ? (activeIdx / (STEPS.length - 1)) * 100 : 0;
-  const fill = document.getElementById('stamp-fill');
-  fill.style.height = '0%';
-  requestAnimationFrame(function(){
-    setTimeout(function(){ fill.style.height = fillPct + '%'; }, 100);
-  });
-
-  if(idx === -1 && statut){
-    showMessageAfterRender("Statut inconnu (\"" + statut + "\") — contactez-nous si besoin.", false);
-  }
-}
-
-function showMessageAfterRender(text){
-  // small helper kept separate so it doesn't hide the result box
-  const box = document.getElementById('trackMessage');
-  box.textContent = text;
-  box.style.display = 'flex';
 }
 
 function track(){
   const numero = document.getElementById('trackInput').value.trim();
   const btn = document.getElementById('trackBtn');
-
-  if(!numero){
-    showMessage('Entrez un numéro de commande.', true);
-    return;
-  }
+  if(!numero){ showMessage('Entrez un numéro de commande.', true); return; }
 
   btn.textContent = '...';
   btn.disabled = true;
 
-  // Démo : simule une recherche et affiche toujours un exemple de suivi
-  // (en production, ceci interroge le vrai Google Sheets via n8n, comme sur le site livré aux clients)
+  // Démo : simule une recherche (en production, connecté à un vrai webhook n8n + Google Sheets)
   setTimeout(function(){
-    renderTracker('Client Démo', 'En transit', 'aerien');
+    document.getElementById('trackMessage').style.display = 'none';
+    document.getElementById('trackResult').style.display = 'block';
+    document.getElementById('track-nom').textContent = 'Client Démo';
+    document.getElementById('track-transport').textContent = TRANSPORT_ICONS.aerien;
+    renderStepper(4);
     btn.textContent = 'Suivre';
     btn.disabled = false;
   }, 500);

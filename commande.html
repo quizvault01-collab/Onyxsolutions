@@ -8,126 +8,133 @@
 </head>
 <body>
 
-<nav>
-  <div class="wrap nav-row">
-    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
-    <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+<div class="topbar">
+  <div class="wrap topbar-row">
+    <div class="brand"><div class="brand-badge">SP</div><div class="brand-name">Sourcing Pro</div></div>
+    <a href="https://wa.me/24160092297" target="_blank" rel="noopener" class="demo-pill">🧪 Démo Onyx Solutions</a>
   </div>
-  <div class="wrap">
-    <div class="nav-links" id="navlinks">
-      <a href="index.html">Accueil</a>
-      <a href="devis.html">Demander un devis</a>
-      <a href="commande.html" class="active">Passer commande</a>
-      <a href="suivi.html">Suivre un colis</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="avis.html">Avis clients</a>
-      <a href="contact.html">Contact</a>
-      <a href="espace-client.html">Espace Client</a>
-      <a href="admin.html">Administration</a>
-    </div>
-  </div>
-</nav>
-
-<div class="demo-banner">
-  <span>🧪 Démo — modèle de plateforme proposé par <strong>Onyx Solutions</strong></span>
-  <a href="https://wa.me/24160092297" target="_blank" rel="noopener">Discuter sur WhatsApp →</a>
 </div>
 
 <main>
   <section class="pagehead">
     <div class="wrap">
       <div class="eyebrow">Commande directe</div>
-      <h1>Passez votre <em>commande</em></h1>
-      <p>Un numéro de commande unique vous est attribué automatiquement, à utiliser pour le suivi.</p>
+      <h1>Passez votre<br>commande.</h1>
+      <p>Un numéro de commande unique est généré automatiquement à la fin.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <form id="cmdForm" onsubmit="return handleCmd(event)">
-        <div id="cmdFormFields">
-          <div class="form-group">
-            <label>Nom complet</label>
-            <input type="text" id="c-nom" required placeholder="Ex : Jean Dupont">
-          </div>
-          <div class="form-group">
-            <label>Numéro WhatsApp</label>
-            <input type="tel" id="c-whatsapp" required placeholder="+241 06 00 00 00">
-          </div>
-          <div class="form-group">
-            <label>Adresse de livraison</label>
-            <input type="text" id="c-adresse" required placeholder="Ville, quartier, repère">
-          </div>
-          <div class="form-group">
-            <label>Produit ou lien</label>
-            <input type="text" id="c-produit" required placeholder="Nom du produit ou lien Alibaba/1688/Taobao">
-          </div>
-          <div class="form-group">
-            <label>Quantité</label>
-            <input type="number" id="c-quantite" required placeholder="Ex : 20">
-          </div>
-          <div class="form-group">
-            <label>Mode de transport</label>
-            <div class="radio-row">
-              <div class="radio-opt selected" onclick="selectTransport(this)" data-mode="aerien">✈️ Aérien</div>
-              <div class="radio-opt" onclick="selectTransport(this)" data-mode="maritime">🚢 Maritime</div>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-gold" id="c-submit-btn"><span>Confirmer la commande</span><span class="btn-arrow">→</span></button>
-          <div class="form-note" id="c-error" style="display:none; border-color:#8a3a3a; color:#e0a0a0;"></div>
-          <div class="form-note">⚡ Vous recevez immédiatement votre numéro de commande par WhatsApp et e-mail.</div>
+      <div class="card">
+        <div class="wizard-dots" id="wizard-dots">
+          <div class="wizard-dot done" data-dot="1"></div>
+          <div class="wizard-dot" data-dot="2"></div>
+          <div class="wizard-dot" data-dot="3"></div>
         </div>
 
-        <div class="confirm-box" id="cmdConfirm">
-          <div class="stamp">✓</div>
-          <h2 style="font-size:19px; margin-bottom:8px;">Commande confirmée</h2>
-          <p style="color:var(--grey-light); font-size:14px;">Utilisez ce numéro pour suivre votre colis à tout moment.</p>
-          <div class="order-id" id="c-order-id">ICS-2026-000000</div>
-          <div style="margin-top:20px;">
-            <a href="suivi.html" class="btn btn-ghost"><span>Suivre ma commande</span><span class="btn-arrow">→</span></a>
+        <form id="cmdForm" onsubmit="return false;">
+          <div id="cmdFormFields">
+
+            <div class="wizard-step active" data-step="1">
+              <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" id="c-nom" placeholder="Ex : Jean Dupont">
+              </div>
+              <div class="form-group">
+                <label>Numéro WhatsApp</label>
+                <input type="tel" id="c-whatsapp" placeholder="+241 06 00 00 00">
+              </div>
+              <div class="wizard-nav">
+                <button type="button" class="btn btn-primary" onclick="nextStep(1)"><span>Continuer →</span></button>
+              </div>
+            </div>
+
+            <div class="wizard-step" data-step="2">
+              <div class="form-group">
+                <label>Adresse de livraison</label>
+                <input type="text" id="c-adresse" placeholder="Ville, quartier, repère">
+              </div>
+              <div class="form-group">
+                <label>Produit ou lien</label>
+                <input type="text" id="c-produit" placeholder="Nom du produit ou lien">
+              </div>
+              <div class="wizard-nav">
+                <button type="button" class="btn btn-outline" onclick="prevStep(2)"><span>← Retour</span></button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(2)"><span>Continuer →</span></button>
+              </div>
+            </div>
+
+            <div class="wizard-step" data-step="3">
+              <div class="form-group">
+                <label>Quantité</label>
+                <input type="number" id="c-quantite" placeholder="Ex : 20">
+              </div>
+              <div class="form-group">
+                <label>Mode de transport</label>
+                <div class="radio-row">
+                  <div class="radio-opt selected" onclick="selectTransport(this)" data-mode="aerien">✈️ Aérien</div>
+                  <div class="radio-opt" onclick="selectTransport(this)" data-mode="maritime">🚢 Maritime</div>
+                </div>
+              </div>
+              <div class="wizard-nav">
+                <button type="button" class="btn btn-outline" onclick="prevStep(3)"><span>← Retour</span></button>
+                <button type="button" class="btn btn-primary" id="c-submit-btn" onclick="handleCmd()"><span>Confirmer</span></button>
+              </div>
+            </div>
+
           </div>
-        </div>
-      </form>
+
+          <div class="confirm-box" id="cmdConfirm">
+            <div class="stamp">✓</div>
+            <h2 style="font-size:18px; margin-bottom:6px;">Commande confirmée</h2>
+            <p style="color:var(--ink-soft); font-size:13.5px;">Utilisez ce numéro pour suivre votre colis.</p>
+            <div class="order-id" id="c-order-id">—</div>
+            <div style="margin-top:16px;">
+              <a href="suivi.html" class="btn btn-outline"><span>Suivre ma commande →</span></a>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a href="index.html" class="logo-row"><div class="logo-badge">SP</div><div class="logo-text">SOURCING<br><span>PRO</span></div></a>
-    <div class="foot-links">
-      <a href="devis.html">Devis</a>
-      <a href="commande.html">Commande</a>
-      <a href="suivi.html">Suivi</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p class="tagline">« Offrir une expérience d'achat en Chine plus simple, plus rapide, plus transparente et plus professionnelle. »</p>
-  </div>
-</footer>
+<div class="tabbar">
+  <a href="index.html" class="tab-item" data-page="index.html"><span class="tab-ic">🏠</span>Accueil</a>
+  <a href="devis.html" class="tab-item" data-page="devis.html"><span class="tab-ic">📝</span>Devis</a>
+  <a href="suivi.html" class="tab-item" data-page="suivi.html"><span class="tab-ic">🔍</span>Suivi</a>
+  <a href="espace-client.html" class="tab-item" data-page="espace-client.html"><span class="tab-ic">👤</span>Espace</a>
+  <a href="plus.html" class="tab-item" data-page="plus.html"><span class="tab-ic">⚙️</span>Plus</a>
+</div>
 
 <script>
+function goToStep(n){
+  document.querySelectorAll('.wizard-step').forEach(function(el){
+    el.classList.toggle('active', el.dataset.step == n);
+  });
+  document.querySelectorAll('.wizard-dot').forEach(function(el){
+    el.classList.toggle('done', el.dataset.dot <= n);
+  });
+}
+function nextStep(current){ goToStep(current + 1); }
+function prevStep(current){ goToStep(current - 1); }
+
 function selectTransport(el){
-  document.querySelectorAll('.radio-opt').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
 }
 
-function handleCmd(e){
-  e.preventDefault();
+function handleCmd(){
   const btn = document.getElementById('c-submit-btn');
   btn.querySelector('span').textContent = 'Envoi en cours...';
-  btn.style.opacity = '0.7';
-
-  // Démo : génère un faux numéro localement (en production, n8n génère et enregistre le vrai numéro)
   const numero = "DEMO-2026-" + Math.floor(100000 + Math.random() * 900000);
-
   setTimeout(function(){
     document.getElementById('c-order-id').textContent = numero;
-    document.getElementById('cmdFormFields').style.display='none';
+    document.getElementById('cmdFormFields').style.display = 'none';
+    document.getElementById('wizard-dots').style.display = 'none';
     document.getElementById('cmdConfirm').classList.add('show');
-  }, 700);
-
-  return false;
+  }, 600);
 }
 </script>
 
